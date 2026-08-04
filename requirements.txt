@@ -1,0 +1,231 @@
+# ⚙️ MARK L (50)
+### The Ultimate Cross-Platform Personal AI Assistant — By FatihMakes
+
+> 📺 **[Watch the full setup video on YouTube](https://www.youtube.com/@FatihMakes)**
+
+A real-time voice AI that can hear, see, understand, and control your computer — on any OS. Supports Windows, macOS, and Linux. Built on the Gemini Live API for native audio streaming, delivering zero subscriptions and total digital autonomy.
+
+---
+
+## ✨ Overview
+
+MARK L is where the assistant stops being a tool and starts being a presence. It remembers yesterday's conversation, watches the topics you care about, and speaks first when it has something worth saying. The goal of this build was continuity — VEXA should feel like it never fully left, even after you close it.
+
+It's not just an assistant — it's an extension of your digital life.
+
+> **Language policy:** this build only ever speaks English or Kurdish Sorani (کوردیی ناوەندی) — it detects which of the two you're using and replies in kind, regardless of what language you type or speak in.
+
+---
+
+## 🚀 Capabilities
+
+### Core Features
+| Feature | Description |
+|---|---|
+| 🎙️ Real-time Voice | Ultra-low latency conversation in English or Kurdish Sorani via Gemini Live API |
+| 🖥️ System Control | Launch apps, adjust volume/brightness, WiFi, shortcuts, power — all by voice |
+| 🧩 Autonomous Tasks | High-level planning for complex multi-step goals via agent mode |
+| 👁️ Visual Awareness | Real-time screen capture and webcam vision piped into your main Gemini session |
+| 🧠 Persistent Memory | Deeply remembers projects, preferences, and personal context across sessions |
+| ⌨️ Hybrid Input | Seamlessly switch between keyboard typing and voice commands |
+| 🌅 Morning Briefing | On first boot: greets you, reads the time, recaps yesterday, and fetches live news |
+| 🔔 Proactive 2.0 | Time-aware, context-aware check-ins — knows the time of day, your projects, and what you've been discussing |
+| 🗓️ Session Memory | Summarises each conversation and mentions it naturally next morning — consumed after use, never repeats |
+| 👁️‍🗨️ Background Monitoring | User-configured topic watching — checks for new headlines once a day and alerts naturally |
+| 📊 Hardware Monitoring | Continuous CPU, RAM, GPU and temperature telemetry with localized voice alerts |
+| 🌤️ Weather Report | Live weather data for your city, personalized from memory |
+| 🗺️ Dynamic Content Panel | Scrollable display layer beneath the HUD that renders web results, news, and search data |
+| 🔍 Multi-Mode Web Search | `news` / `research` / `price` / `compare` / `search` — Gemini Grounded first, DDG fallback |
+| ⏰ Smart Reminders | OS-native scheduled notifications (Windows Task Scheduler / macOS LaunchAgent / Linux systemd) |
+| ✈️ Flight Finder | Live flight price and availability lookup |
+| 🎮 Game Updater | Checks and triggers game updates on Steam and Epic Games on demand |
+| 📂 File Processor | Read, summarize, and answer questions about local files |
+| 💻 Code Helper | Inline code review, debugging, and generation |
+| 🌐 Browser Control | Open URLs, navigate tabs, and interact with the browser by voice |
+| 📨 Send Message | Compose and send messages through WhatsApp, Telegram, and more |
+| 🎬 YouTube Control | Search, play, and control YouTube playback by voice |
+| 🖱️ Desktop Control | Taskbar, window management, and desktop-level operations |
+| 🧑‍💻 Silent Language Memory | Detects which of the two languages you're using on first turn — all future sessions adapt automatically |
+| 📱 Remote Dashboard | Control the assistant from your phone via QR code pairing |
+| ⚡ Auto-Start on Boot | Registers with the OS startup system (registry / LaunchAgent / .desktop) |
+| 📋 Clipboard Intelligence | Copy any text → floating panel with Translate / Summarise / Explain / Fix |
+| 🎨 Assistant Customization | Change the assistant name and your name from the UI — takes effect immediately |
+| 📝 Notes | "Take a note: ..." — persisted, listed/deleted by voice or from the Dashboard |
+| ⏱️ In-App Timers | "Set a timer for 10 minutes" — live countdown, native notification when it fires |
+| 🧮 Calculator | Exact, deterministic math via a safe hand-written parser — never guessed by the model |
+| ◧ Dashboard (Ctrl+D) | One panel for Notes, active Timers, and Monitored Topics — add/remove without leaving the HUD |
+| ⌕ Command Palette (Ctrl+K) | Spotlight-style quick actions — type to filter, Enter to run |
+| 🧩 Plugin System | Drop a folder in `plugins/` to add new tools — no core code edits required |
+
+---
+
+## 🆕 What's New in Mark L
+
+### 🗓️ Session Memory — VEXA Remembers Yesterday
+At the end of every session, VEXA generates a 1-2 sentence summary of what was discussed and saves it to memory. The next morning, it's mentioned naturally in the briefing:
+> *"Good morning, sir — it's 09:15. Yesterday you were working on the Mark L background monitoring feature. Fetching today's headlines now."*
+
+The summary is consumed immediately after use — it never repeats in future briefings and adds zero long-term bloat to memory.
+
+### 👁️‍🗨️ Background Monitoring — VEXA Watches While You're Away
+Tell VEXA to monitor any topic and it checks for new developments once a day using DuckDuckGo news. When a headline changes, it reports back naturally in English or Kurdish Sorani, whichever you're using:
+> *"Sir, there's a development in the AI news you're tracking: Google just announced a new model."*
+
+Fully opt-in — VEXA monitors nothing without being explicitly asked. Crypto, financial, and trading topics are blocked at the code level regardless of what is requested. Same headline never triggers twice.
+
+### 🔔 Proactive System 2.0 — Context-Aware, Time-Aware, Non-Repetitive
+The proactive engine was rebuilt from the ground up. Instead of a generic check-in after 15 minutes of silence, VEXA now:
+- Knows the **time of day** — morning tone differs from evening tone
+- Knows your **active projects** from memory and can ask how something is going
+- Knows your **monitored topics** and can bring one up naturally
+- Knows **what you were just talking about** (last 8 conversation turns)
+- **Rotates** between three focus areas so it never opens with the same line twice
+- Has a 20-minute cooldown (up from 10) — less intrusive, more meaningful
+
+### 👁️ Instant Vision Acknowledgment — No More Silent Waiting
+When you ask VEXA to look at your screen or camera, it no longer goes silent while processing. It immediately says something natural ("Looking at your screen now, sir" / "سەیری شاشەکەت دەکەم، بەڕێز") while the capture runs. The actual analysis follows as the next response.
+
+### 📰 Parallel News Search — First Result Wins
+News queries now run Gemini Grounded Search and DuckDuckGo news simultaneously in two threads. Whichever delivers a valid result first is used; the other is silently discarded. A Gemini 503 error no longer delays results — the DDG fallback is already running in parallel.
+
+---
+
+## 🌟 Mark LI — The VEXA Merge
+
+The best ideas from a separate Electron-based desktop assistant project — also called VEXA, no relation — ported natively into this codebase, and as of this release the assistant itself has been renamed to **VEXA** too. Same voice-first architecture underneath, no bolted-on second app; the rest of this section says "the assistant" to keep the two VEXAs from being confused with each other.
+
+### 📝 Notes, ⏱️ Timers, 🧮 Calculator — Three New Tools
+- **Notes**: "Take a note: pick up the dry cleaning" — persisted to disk, listed or deleted by voice or from the Dashboard. Distinct from the assistant's existing long-term memory: notes are things *you* asked to be written down, not facts it infers about you.
+- **Timers**: "Set a timer for 10 minutes" — a real in-session countdown with a native OS notification when it fires, and the assistant announces it out loud too. Complements `reminder` (which schedules an OS-level alert for a specific future date/time and survives the app being closed) — use Timers for short countdowns, reminders for anything later than a few hours.
+- **Calculator**: Every math question now goes through a safe, hand-written arithmetic parser instead of the model guessing — `sqrt`, `abs`, `round`, parentheses, and word-forms ("24 times 7", "20% of 50") all supported. It never uses `eval()`.
+
+### ◧ Dashboard (Ctrl+D) & ⌕ Command Palette (Ctrl+K)
+Two new overlays, built in the assistant's existing HUD visual language (Courier New, cyan HUD accents — not a reskin):
+- **Dashboard** — one place to see and manage active Notes, running Timers, and Monitored Topics, with quick-start timer presets and an inline add-note box. Auto-refreshes every second while open.
+- **Command Palette** — a spotlight-style quick-action launcher. Type to fuzzy-filter, ↑/↓ to navigate, Enter to run. Covers mute, interrupt, remote control, fullscreen, customize, auto-start, morning brief, and more — one shortcut instead of hunting through the settings drawer.
+
+### 🧩 Plugin System
+`plugins/<your_plugin>/plugin.py` exposing a `TOOL_DECLARATIONS` list and a `handle()` function is picked up automatically at startup — a new voice-callable tool with zero edits to `main.py`. A working example (`plugins/example_plugin/`, battery status) ships as a template. A broken plugin is logged and skipped; it can never stop the assistant itself from starting. (This was on the "LI+" roadmap — it's done now, as part of this Mark LI release.)
+
+### 🎨 Phone Dashboard — Ambient Visual Upgrade
+The remote phone-control web dashboard (`dashboard/static/`) now has a subtle animated aurora + connected-starfield background behind the chat feed, in the assistant's own cyan palette — same idea as the other VEXA's ambient shell, adapted rather than copied wholesale. Respects `prefers-reduced-motion` and pauses automatically when the tab isn't visible, so it costs nothing on battery when you're not looking at it.
+
+### 🛠️ Under the Hood
+- **Rotating diagnostic log** (`core/logger.py`) — key failures (tool errors, session drops, crashes) now also persist to `logs/vexa.log` on disk, so a real crash can be diagnosed after the fact, not just while a terminal happens to be open.
+- **Atomic writes for new data stores** (`core/json_store.py`) — Notes (and any future plugin data) are written via a temp-file-then-rename swap, so a crash mid-write can never corrupt the file. (The existing `memory/long_term.json` handling was left untouched — it already has its own working lock-based approach and another module depends on its internals directly, so it wasn't worth the risk of touching it.)
+- **Removed 4 unused legacy files** (`core/stt.py`, `core/tts.py`, `core/llm_client.py`, `core/installer.py` — ~1,340 lines) — leftovers from an earlier architecture that predates the move to the Gemini Live API for all audio. Confirmed zero references anywhere else in the codebase before removal.
+- **`plyer` added to `requirements.txt`** — used by the new instant-notification helper, and hardens `reminder.py`'s existing notification fallback chain (it already tried `plyer` first, it just wasn't pinned as a dependency before).
+
+Every feature that existed before this release — the Gemini Live voice pipeline, the HUD, clipboard intelligence, remote dashboard, all 20 original action modules — works exactly as before, just under the new name. Nothing was removed except the confirmed-dead files above.
+
+---
+
+## 🗺️ Mark Roadmap
+
+| Mark | Focus |
+|---|---|
+| **XLVIII** | Instant interrupt · parallel news · two-phase briefing · exponential backoff · vision cooldown |
+| **XLIX** | Auto-start · clipboard intelligence · assistant customization |
+| **L** | Session memory · background monitoring · proactive 2.0 · instant vision · parallel news search |
+| **LI** | VEXA merge — Notes · Timers · Calculator · Dashboard · Command Palette · Plugin System · ambient phone dashboard |
+| **LII+** | Email · quiz mode · calorie counter · calendar |
+
+---
+
+## ⚡ Quick Start
+
+```bash
+git clone https://github.com/FatihMakes/Mark-L.git
+cd Mark-L
+pip install -r requirements.txt
+python main.py
+```
+
+> ⚠️ **Installation Note:** Some OS-specific dependencies are not bundled in `requirements.txt` to keep the repo lightweight. If you hit a `ModuleNotFoundError`, install the missing package with `pip install <module_name>`.
+
+---
+
+## 📋 Requirements
+
+| Requirement | Details |
+| --- | --- |
+| **OS** | Windows 10/11, macOS, or Linux |
+| **Python** | 3.11 – 3.14 |
+| **Microphone** | Required for voice interaction |
+| **API Key** | Free Gemini API key (`config/api_keys.json`) |
+
+---
+
+## 🗂️ Project Structure
+
+```
+Mark L/
+├── main.py                   # Core loop — Gemini Live session, audio I/O, tool dispatch
+├── ui.py                     # PyQt6 HUD — waveform, log panel, interrupt button, camera feed,
+│                              #   Dashboard overlay (Ctrl+D), Command Palette (Ctrl+K)
+├── setup.py                  # First-run configuration wizard
+├── actions/
+│   ├── web_search.py         # Gemini + DDG parallel search (news, research, price, compare)
+│   ├── screen_processor.py   # Screen capture & webcam vision via Gemini Live
+│   ├── background_monitor.py # User-configured topic watching — daily DDG check, no crypto
+│   ├── proactive.py          # Proactive 2.0 — time/context/rotation-aware check-ins
+│   ├── reminder.py           # OS-native scheduled notifications
+│   ├── system_monitor.py     # CPU / RAM / GPU / temperature telemetry
+│   ├── computer_settings.py  # Volume, brightness, WiFi, power
+│   ├── computer_control.py   # Keyboard shortcuts, mouse, window management
+│   ├── open_app.py           # Application launcher
+│   ├── browser_control.py    # Web browser control
+│   ├── file_controller.py    # File system operations
+│   ├── file_processor.py     # Document reading and summarization
+│   ├── send_message.py       # Messaging integration
+│   ├── weather_report.py     # Live weather data
+│   ├── flight_finder.py      # Flight search
+│   ├── youtube_video.py      # YouTube playback control
+│   ├── game_updater.py       # Game update management (Steam / Epic)
+│   ├── code_helper.py        # Code review and generation
+│   ├── dev_agent.py          # Developer task agent
+│   ├── desktop.py            # Desktop and taskbar control
+│   ├── notes_manager.py      # NEW — persisted notes (add/list/delete/clear)
+│   ├── timer_engine.py       # NEW — in-app countdown timers
+│   ├── calc_engine.py        # NEW — safe arithmetic parser (no eval())
+│   └── plugin_manager.py     # NEW — loads plugins/ at startup, no core edits needed
+├── plugins/
+│   └── example_plugin/
+│       └── plugin.py         # NEW — working example plugin (battery status)
+├── dashboard/                # Remote phone-control web app (QR-code pairing)
+│   ├── server.py             # FastAPI server — encrypted auth, websocket voice/chat, file transfer
+│   └── static/
+│       ├── app.html          # Remote control UI — now with ambient aurora/starfield background
+│       ├── login.html        # Pairing screen
+│       └── crypto-js.min.js  # Client-side encryption
+├── memory/
+│   ├── memory_manager.py     # Load/save long_term.json — sessions, monitors, identity
+│   ├── config_manager.py     # Morning-brief toggle and small user config flags
+│   └── long_term.json        # Persistent store: identity, preferences, projects, sessions, monitors
+├── core/
+│   ├── prompt.txt             # Assistant personality and tool-routing rules
+│   ├── json_store.py          # NEW — atomic JSON read/write for new data stores
+│   ├── notifier.py            # NEW — instant cross-platform desktop notifications
+│   └── logger.py              # NEW — rotating persistent diagnostic log (logs/vexa.log)
+└── config/
+    └── api_keys.json         # API key, OS setting, assistant name, user name
+```
+
+---
+
+## ⚠️ License
+
+Personal and non-commercial use only.
+Licensed under **[Creative Commons BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)**.
+
+---
+
+## 👤 Connect with the Creator
+
+Engineered by a developer building a real-world VEXA-style assistant.
+⭐ **Star the repository to support the journey to Mark 100.**
+
+| Platform | Link |
+| --- | --- |
+| YouTube | [@FatihMakes](https://www.youtube.com/@FatihMakes) |
+| Instagram | [@fatihmakes](https://www.instagram.com/fatihmakes) |
